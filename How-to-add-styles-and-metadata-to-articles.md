@@ -11,6 +11,9 @@ The metadata annotations make the document very messy so it is easiest to do the
 ## 1. Find articles and create the HTML document + 2. Add CSS
 
 Create a new file for each document in the root folder. Add the images in the "_img_" folder. It is a bit messy system at the moment, sorry.
+To display the articles for your issue you need to go to **articles.js** and add the file names in the list in line 2/line 3.
+
+Create a CSS file for each style in the "_styles_" folder.
 
 For an example of how your article should look, check the "_American Icon.html_" file in the "_articles_" folder and follow the same structure. This folder just contains the old versions of my articles for examples.
 
@@ -25,6 +28,8 @@ Generally, I try to use the HTML elements to add styles wherever possible. But s
 * `quotePerson` - Class of a p that contains person who made a quote.
 
 These are the classes I used, please follow the same names for these. If you need more, feel free to add them if necessary. 
+
+Tell me when you are done with the styling and I will add the buttons so we can use your styles.
 
 ## 3. Add the metadata
 

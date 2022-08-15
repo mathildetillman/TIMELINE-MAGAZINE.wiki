@@ -1,4 +1,4 @@
-This page explains how to styles and metadata your articles in a "standardized" manner so that the metadataviewer and all our styles will work with all our articles:)
+This page explains how to add styles and metadata to your articles in a "standardized" manner so that the metadataviewer and all our styles will work with all our articles:)
 
 ## Recommended Order
 
@@ -28,11 +28,13 @@ These are the classes I used, please follow the same names for these. If you nee
 
 ## 3. Add the metadata
 
-For an example of how your article should look after adding the metadata, check the "_American Icon.html_" file in the root folder and follow the same structure. Adding the annotations is a bit time consuming.
+Go to **issues** -> **Issue number 3 - Art** to see how the metadataviewer functions.
+
+For an example of how your article should look after adding the metadata, check the "_American Icon.html_" file in the root folder and follow the same structure.
 
 Our metadataviewer consists of two sections:
 
-1. Infobox. Contains title, author, publishing date, and subject (topic). These have to be added to the `<head>` tag like so:
+1. **Infobox**. Contains title, author, publishing date, and subject (topic). These have to be added to the `<head>` tag like so:
 
 ```
 <head>
@@ -42,6 +44,42 @@ Our metadataviewer consists of two sections:
     <meta name="subject" content="Faith Ringold" />
 </head>
 ```
-![image](https://user-images.githubusercontent.com/36053435/184675658-2e706357-6445-40e1-ba1e-215347366fe1.png)
 
-2. Named Entities. People, places, events and concepts of the article.
+2. **Named Entities**. All people, places, events, and concepts of the article. Adding the annotations is a bit time-consuming... For each entity add a `<span>` element around it using this general structure:
+
+```
+ <span
+          id="PersonMcperson"
+          class="mention person"
+          about="PersonMcperson"
+          data-label="Person Mcperson"
+          >Person Mcperson</span
+        >
+```
+
+Specific example:
+
+```
+ <span
+          id="FaithRinggold"
+          class="mention person"
+          about="FaithRinggold"
+          data-label="Faith Ringgold"
+          >Faith Ringgold</span
+        >
+```
+
+**id** - Should only be added the FIRST time the entity is mentioned. For the remaining mentions of the same entity drop the id attribute. No spaces allowed. Use camelcase. Is used to scroll to the mention when clicking in the metadataviewer.
+
+**class** - should always be "mention _type of entity_". So either "mention person", "mention place", "mention event", or "mention concept". Used to fetch all entities and display them in the correct category in the metadataviewer + styling.
+
+**about** - Same as id: No spaces allowed. Use camelcase. Used to search in the document.
+
+**data-label** - Use spaces. Used to list the entity in the metadataviewer.
+
+
+***
+
+
+Please follow this structure carefully so that everything will work smooth together, thanks:))
+
